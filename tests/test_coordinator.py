@@ -367,12 +367,12 @@ async def test_contents_survives_strip_raw_and_missing_key_works(hass):
     ).entity_id
     with_contents = {
         **_parcel(
-            carrier="PostNL", barcode="C1", planned_from="2026-12-01T10:00:00+00:00"
+            carrier="PostNL", barcode="C1", planned_from="2099-12-01T10:00:00+00:00"
         ),
         "contents": "Blue kettle; Tea tin",
     }
     without_key = _parcel(
-        carrier="PostNL", barcode="C2", planned_from="2026-12-02T10:00:00+00:00"
+        carrier="PostNL", barcode="C2", planned_from="2099-12-02T10:00:00+00:00"
     )
     hass.states.async_set(source, "2", {"parcels": [without_key, with_contents]})
 
