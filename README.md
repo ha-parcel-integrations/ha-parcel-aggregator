@@ -1,9 +1,11 @@
 # Parcel Aggregator
 
+<!-- ha-marketplace:exclude-start -->
 [![Release](https://img.shields.io/github/v/release/ha-parcel-integrations/ha-parcel-aggregator.svg)](https://github.com/ha-parcel-integrations/ha-parcel-aggregator/releases)
 [![Downloads](https://img.shields.io/github/downloads/ha-parcel-integrations/ha-parcel-aggregator/total.svg)](https://github.com/ha-parcel-integrations/ha-parcel-aggregator/releases)
 [![Marketplace](https://img.shields.io/badge/Marketplace-Default-41BDF5.svg)](https://hacs.xyz)
 [![License](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+<!-- ha-marketplace:exclude-end -->
 
 > 💬 Questions or feedback? Join the discussion on the [Home Assistant community](https://community.home-assistant.io/t/packages-postnl-dhl-nl-dpd-and-gls-parcel-integration/112433/).
 
