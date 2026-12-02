@@ -58,6 +58,7 @@ work without an update here.
 
 - At least one of the supported carrier integrations installed and authenticated
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -74,6 +75,7 @@ Or click the button below to open it directly in the Marketplace:
 
 1. Copy the `parcel_aggregator` folder into your `config/custom_components/` directory
 2. Restart Home Assistant
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
