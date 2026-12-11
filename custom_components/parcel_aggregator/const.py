@@ -112,6 +112,7 @@ KNOWN_CARRIERS: dict[str, str] = {
     "quickpac": "Quickpac",
     "sameday": "Sameday",
     "seur": "SEUR",
+    "shop_app": "Shop",
     "shopee_xpress": "Shopee Xpress",
     "slovak_parcel_service": "Slovak Parcel Service",
     "slovenska_posta": "Slovenská Pošta",
@@ -247,7 +248,7 @@ EVENT_OUTGOING_PARCEL_DELIVERED = f"{DOMAIN}_outgoing_parcel_delivered"
 # Shops list what was ordered, not where it is; when a carrier integration
 # reports the same parcel, its record is richer, so shop sources are read last
 # and lose the dedupe.
-SHOP_DOMAINS: frozenset[str] = frozenset({"amazon_orders"})
+SHOP_DOMAINS: frozenset[str] = frozenset({"amazon_orders", "shop_app"})
 
 # Source sensor unique_id suffix → aggregation bucket name.
 #
