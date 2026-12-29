@@ -25,6 +25,7 @@ from .const import (
     KNOWN_CARRIERS,
     SHOP_DOMAINS,
     SOURCE_SUFFIXES,
+    ParcelStatus,
 )
 
 NO_SOURCES_ISSUE_ID = "no_sources"
@@ -32,6 +33,11 @@ NO_SOURCES_ISSUE_ID = "no_sources"
 _LOGGER = logging.getLogger(__name__)
 
 _UNAVAILABLE_STATES = {"unavailable", "unknown", "", None}
+
+# Carriers empty the delivery window on purpose in these statuses.
+_NO_WINDOW_STATUSES = frozenset(
+    {ParcelStatus.AT_PICKUP_POINT, ParcelStatus.RETURNING, ParcelStatus.DELIVERED}
+)
 
 
 def parse_timestamp_state(value: str | None) -> datetime | None:
@@ -67,6 +73,8 @@ def dedupe_parcels(parcels: list[dict]) -> list[dict]:
 
     A shop knows what is in the box while the courier usually does not, so a
     winner without ``contents`` takes the first non-empty value of a duplicate.
+    A winner without a delivery window takes a duplicate's window the same way,
+    both ends together, unless its status means there is none to expect.
     The winner is copied first because the source attribute dicts are shared.
     """
     index: dict[tuple[Any, Any], int] = {}
@@ -82,9 +90,19 @@ def dedupe_parcels(parcels: list[dict]) -> list[dict]:
             deduped.append(parcel)
             continue
         winner = deduped[position]
+        taken: dict[str, Any] = {}
         contents = parcel.get("contents")
         if winner.get("contents") is None and contents is not None:
-            deduped[position] = {**winner, "contents": contents}
+            taken["contents"] = contents
+        if (
+            winner.get("planned_from") is None
+            and parcel.get("planned_from") is not None
+            and winner.get("status") not in _NO_WINDOW_STATUSES
+        ):
+            taken["planned_from"] = parcel["planned_from"]
+            taken["planned_to"] = parcel.get("planned_to")
+        if taken:
+            deduped[position] = {**winner, **taken}
     return deduped
 
 

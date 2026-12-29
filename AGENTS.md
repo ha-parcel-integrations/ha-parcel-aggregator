@@ -47,7 +47,10 @@ This repo follows it exactly.
   rewritten. A shop (`SHOP_DOMAINS`, today only `amazon_orders`) reports
   the delivering courier as `carrier`, so its copy collides with that carrier's
   own record; `_collect_parcels` reads shop sources last so the carrier's richer
-  record wins. Don't drop the sort for registry order.
+  record wins. Don't drop the sort for registry order. The winner only takes
+  `contents` and the delivery window (both ends together) from a duplicate, and
+  only where its own are empty; never a window once it is at a pickup point,
+  returning or delivered.
 - **Longest-suffix matching in `_discover`**: `_outgoing_delivered_parcels` also
   ends with `_delivered_parcels`, so discovery iterates suffixes **longest-first**
   and breaks on first match. Do not revert to dict-order iteration — delivered

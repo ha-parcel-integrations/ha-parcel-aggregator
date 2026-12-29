@@ -160,6 +160,34 @@ def test_dedupe_without_any_contents_stays_none():
     assert result[0]["contents"] is None
 
 
+_WINDOW = {
+    "planned_from": "2026-12-22T00:00:00+01:00",
+    "planned_to": "2026-12-22T23:59:59+01:00",
+}
+_NO_WINDOW = {"planned_from": None, "planned_to": None}
+
+
+def test_dedupe_courier_without_a_window_takes_the_shop_window():
+    base = _parcel(carrier="DHL", barcode="X1")
+    courier = {**base, **_NO_WINDOW, "status": "out_for_delivery"}
+    result = dedupe_parcels([courier, {**base, **_WINDOW}])
+    assert result == [{**courier, **_WINDOW}]
+    assert courier["planned_from"] is None  # the shared source dict is not mutated
+
+
+def test_dedupe_courier_keeps_its_own_window():
+    base = _parcel(carrier="DHL", barcode="X1")
+    courier = {**base, "planned_from": "2026-12-23T10:00:00Z", "planned_to": None}
+    assert dedupe_parcels([courier, {**base, **_WINDOW}]) == [courier]
+
+
+@pytest.mark.parametrize("status", ["at_pickup_point", "returning", "delivered"])
+def test_dedupe_window_stays_empty_once_there_is_none_to_expect(status):
+    base = _parcel(carrier="DHL", barcode="X1")
+    courier = {**base, **_NO_WINDOW, "status": status}
+    assert dedupe_parcels([courier, {**base, **_WINDOW}]) == [courier]
+
+
 def test_dedupe_first_non_none_contents_wins_among_shop_copies():
     courier = {**_parcel(carrier="PostNL", barcode="X1"), "contents": None}
     shop_a = {**_parcel(carrier="PostNL", barcode="X1"), "contents": None}
