@@ -131,6 +131,7 @@ KNOWN_CARRIERS: dict[str, str] = {
     "usps": "USPS",
     "vinted_go": "Vinted Go",
     "xlcourier": "XLCourier",
+    "yanwen": "Yanwen",
     "yunexpress": "YunExpress",
 }
 
@@ -244,6 +245,7 @@ CARRIER_EVENT_PREFIXES: dict[str, str] = {
     "usps": "usps",
     "vinted_go": "vinted_go",
     "xlcourier": "xlcourier",
+    "yanwen": "yanwen",
     "yunexpress": "yunexpress",
 }
 
