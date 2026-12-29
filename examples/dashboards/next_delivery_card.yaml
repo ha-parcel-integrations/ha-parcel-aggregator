@@ -27,6 +27,6 @@ entities:
       {{ p.sender if p and p.sender else '—' }}
 
 # The two `custom:template-entity-row` rows need the Lovelace plugin
-# `template-entity-row` from HACS. Without it, swap them for plain
+# `template-entity-row` from the Marketplace. Without it, swap them for plain
 # attribute rows that point at `parcel` and project the keys in a
 # separate markdown card — the data is on the same attribute.
